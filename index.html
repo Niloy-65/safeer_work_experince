@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Nurul Alam Niloy | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* EPIC DARK THEME COLORS */
+            --bg-dark: #0a0a0a;
+            --card-dark: #161616;
+            --text-main: #ffffff;
+            --text-muted: #a3a3a3;
+            /* Vibrant Gradient for "Epic" feel */
+            --gradient-main: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); 
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --success-green: #10b981;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Outfit', sans-serif; /* Modern Tech Font */
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER (Compact & Glass) --- */
+        header {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- HERO SECTION (Compact) --- */
+        .hero {
+            /* Reduced height to remove wasted space */
+            min-height: 60vh; 
+            padding-top: 100px;
+            padding-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #0a0a0a 60%);
+        }
+
+        .profile-wrapper {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        /* Glowing Ring around profile */
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            background: linear-gradient(#0a0a0a, #0a0a0a) padding-box, var(--gradient-main) border-box;
+            object-fit: cover;
+            animation: pulseGlow 3s infinite;
+        }
+
+        .hero h1 { 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .hero p { 
+            color: var(--text-muted); 
+            font-size: 1rem;
+            max-width: 500px;
+        }
+
+        /* --- TIMELINE SECTION --- */
+        .timeline-section {
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Center Line */
+        .timeline-section::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            margin-bottom: 40px;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        /* Timeline Dot */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background: var(--bg-dark);
+            border: 2px solid var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue);
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .right::after { left: -8px; }
+
+        /* --- CARD DESIGN (Dark Glass) --- */
+        .card {
+            background: var(--card-dark);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Hover Glow Effect */
+        .card:hover { 
+            transform: translateY(-5px); 
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 40px -10px rgba(139, 92, 246, 0.2);
+        }
+
+        .card-body { padding: 25px; }
+
+        .card h3 { 
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.4rem; 
+            margin-bottom: 10px; 
+            font-weight: 700;
+        }
+        
+        .card p {
+            font-size: 0.9rem;
+            color: #d4d4d4;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-list { list-style: none; margin-bottom: 25px; }
+        .feature-list li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feature-list li i { color: var(--accent-blue); }
+
+        /* --- ANIMATION BOXES (Dark Mode Adapted) --- */
+        .anim-box {
+            height: 180px;
+            background: #111; /* Darker than card */
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* UI Elements for Dark Mode */
+        .ui-base { background: #222; border: 1px solid #333; border-radius: 6px; }
+        .ui-line { background: #333; height: 6px; border-radius: 2px; margin-bottom: 6px; }
+        
+        /* Specific Animations */
+        /* 1. Invoice */
+        .ui-inv { width: 70%; padding: 15px; }
+        .ui-btn-save { width: 100%; height: 25px; background: var(--success-green); border-radius: 4px; margin-top: 15px; box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); animation: pulseBtn 2s infinite; }
+
+        /* 2. Library */
+        .ui-stats { display: flex; gap: 15px; width: 80%; align-items: flex-end; height: 100px; padding-bottom: 10px; border-bottom: 1px solid #333; }
+        .ui-bar-con { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .ui-bar { width: 30px; border-radius: 4px 4px 0 0; }
+        .bar-blue { background: var(--accent-blue); height: 40px; animation: grow1 2s infinite alternate; }
+        .bar-purp { background: var(--accent-purple); height: 60px; animation: grow2 2.5s infinite alternate; }
+
+        /* 3. Teacher */
+        .ui-prof { width: 200px; overflow: hidden; }
+        .ui-head { height: 40px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); }
+        .ui-cont { padding: 15px; }
+        .ui-track { height: 10px; background: #333; border-radius: 5px; margin-top: 5px; overflow: hidden; }
+        .ui-fill { height: 100%; width: 70%; background: #ef4444; box-shadow: 0 0 10px #ef4444; animation: slideFill 2s ease-out forwards; }
+
+        /* 4. Ticket */
+        .ui-tick-box { width: 140px; height: 100px; border: 2px dashed #444; display: flex; justify-content: center; position: relative; }
+        .ui-paper { width: 90px; height: 110px; background: #fff; position: absolute; top: -100%; animation: print 3s infinite; }
+        
+        /* Keyframes */
+        @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
+        @keyframes pulseBtn { 0% { opacity: 0.8; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0.8; transform: scale(0.98); } }
+        @keyframes grow1 { from { height: 30px; } to { height: 60px; } }
+        @keyframes grow2 { from { height: 40px; } to { height: 80px; } }
+        @keyframes print { 0% { top: -60px; opacity: 0; } 20% { opacity: 1; } 50% { top: 10px; } 80% { top: 10px; opacity: 1; } 100% { top: 150px; opacity: 0; } }
+        @keyframes slideFill { from { width: 0; } to { width: 70%; } }
+
+        /* --- BUTTONS --- */
+        .btn-glow {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            z-index: 1;
+        }
+        
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: var(--gradient-main);
+            transition: 0.3s;
+            z-index: -1;
+        }
+
+        .btn-glow:hover::before { width: 100%; }
+        .btn-glow:hover { border-color: transparent; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+
+        /* --- GALLERY --- */
+        .gallery { padding: 40px 20px; text-align: center; }
+        .gallery-h2 { font-size: 2rem; margin-bottom: 10px; color: white; }
+        
+        .gallery-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px; 
+            max-width: 1100px; 
+            margin: 30px auto; 
+        }
+        
+        .gallery-img { 
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            border-radius: 12px; 
+            border: 1px solid #333;
+            transition: 0.4s;
+            filter: grayscale(40%); /* Slightly muted until hover */
+        }
+        
+        .gallery-img:hover { 
+            transform: scale(1.05); 
+            filter: grayscale(0%); /* Full color on hover */
+            border-color: var(--accent-purple);
+        }
+
+        footer {
+            border-top: 1px solid #333;
+            padding: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .timeline-section::after { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 0; }
+            .timeline-item::after { left: 11px; }
+            .left::after, .right::after { left: 11px; }
+            .right { left: 0; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <i class=""></i> Safeer Academy
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="profile-wrapper" data-aos="zoom-in">
+            <img src="image/final-image-min.jpg" alt="Profile" class="profile-img">
+        </div>
+        <h1 data-aos="fade-up">Md Nurul Alam Niloy</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Work Experince  In Safeer Academy</p>
+    </section>
+
+    <section class="timeline-section">
+
+        <div class="timeline-item left" data-aos="fade-right">
+            <div class="card">
+                <div class="anim-box">
+                    <div class="ui-base ui-inv">
+                        <div class="ui-line" style="width: 40%"></div>
+                        <div class="ui-line" style="width: 80%"></div>
+                        <div class="ui-line" style="width: 60%"></div>
+                        <div class="ui-btn-save"></div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3>Book Sales Invoice</h3>
+                    <p>Software to create book sales invoices with auto-calculation. Features automatic data syncing to Google Sheets for records.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-bolt"></i> Auto Create Invoice</li>
+                        <li><i class="fas fa-database"></i> Auto-Save to Sheets</li>
+                    </ul>
+                    <a href="https://niloy-65.github.io/Book_List/" target="_blank" class="btn-glow">Launch System</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item right" data-aos="fade-left">
+            <div class="card">
+                <div class="anim-box">
+                    <div class="ui-stats">
+                        <div class="ui-bar-con">
+                            <span style="font-size:10px; color:#666">Books</span>
+                            <div class="ui-bar bar-blue"></div>
+                        </div>
+                        <div class="ui-bar-con">
+                            <span style="font-size:10px; color:#666">Sales</span>
+                            <div class="ui-bar bar-purp"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3>Library Book Record</h3>
+                    <p>Real-time library dashboard showing live book quantity, sales analytics, and total inventory status.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-chart-pie"></i> Real-time Quantity</li>
+                        <li><i class="fas fa-book-open"></i> Live Sales Data</li>
+                    </ul>
+                    <a href="https://safeerlibrary.github.io/Books_Database" target="_blank" class="btn-glow">View Database</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item left" data-aos="fade-right">
+            <div class="card">
+                <div class="anim-box">
+                    <div class="ui-base ui-prof">
+                        <div class="ui-head"></div>
+                        <div class="ui-cont">
+                            <div class="ui-line" style="width: 50%"></div>
+                            <div style="font-size:10px; color:#888; margin-top:10px;">Leaves Taken (Casual/Medical)</div>
+                            <div class="ui-track"><div class="ui-fill"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3>Teacher Record Portal</h3>
+                    <p>HR portal displaying teacher academic qualifications, positions, and tracking leaves (Casual/Medical).</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-graduation-cap"></i> Academic Details</li>
+                        <li><i class="fas fa-user-clock"></i> Leave Management</li>
+                    </ul>
+                    <a href="https://niloy-65.github.io/Employee_Record/" target="_blank" class="btn-glow">View Portal</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item right" data-aos="fade-left">
+            <div class="card">
+                <div class="anim-box">
+                    <div class="ui-tick-box">
+                        <div class="ui-paper">
+                            <div style="height:10px; background:#ccc; margin:10px"></div>
+                            <div style="height:40px; background:#eee; margin:10px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3>Auto Ticket Generator</h3>
+                    <p>Automated tool for tours. Auto-collects tour data and instantly generates printable tickets.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-ticket"></i> Auto Generation</li>
+                        <li><i class="fas fa-file-export"></i> Data Collection</li>
+                    </ul>
+                    <a href="https://script.google.com/macros/s/AKfycbz32I2K1SNNkckVqZCuAYr7W3n06cOp6Uy72yfQ1dIQRVYGo2AWCb5-RzSw0yZWfy3bLA/exec" target="_blank" class="btn-glow">Generate Ticket</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="gallery">
+        <h2 class="gallery-h2" data-aos="fade-up">Events & Sports</h2>
+        <p style="color:#888;" data-aos="fade-up">Safeer Academy Management Highlights</p>
+        
+        <div class="gallery-grid">
+            <img src="image/image1 (1).jpg" class="gallery-img" data-aos="zoom-in" data-aos-delay="100">
+            
+            <img src="image/image1 (3).jpg" class="gallery-img" data-aos="zoom-in" data-aos-delay="300">
+            <img src="image/image1 (4).jpg" class="gallery-img" data-aos="zoom-in" data-aos-delay="400">
+            <img src="image/image1 (5).jpg" class="gallery-img" data-aos="zoom-in" data-aos-delay="500">
+            <img src="image/image1 (7).jpg" class="gallery-img" data-aos="zoom-in" data-aos-delay="500">
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Md Nurul Alam Niloy | Safeer Academy</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+</html>
